@@ -226,7 +226,8 @@
 
 /* ---------- On site ---------- */
 .onsite-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); }
-@media (min-width: 860px) { .onsite-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 720px) { .onsite-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1200px) { .onsite-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .onsite-col { display: flex; flex-direction: column; gap: 18px; }
 .onsite-title { margin: 0; padding-bottom: 14px; border-bottom: 1px solid var(--line); font: 500 15px var(--sans); }
 .onsite-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }

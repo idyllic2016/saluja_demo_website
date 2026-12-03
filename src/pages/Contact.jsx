@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import usePageMeta from '../hooks/usePageMeta.js';
-import { EMAIL, IMG, MAILTO, PHONE, SITE_INCHARGE, TEL, WHATSAPP } from '../data/site.js';
+import { EMAIL, IMG, MAILTO, PHONE, SITE_INCHARGE, TEL, WHATSAPP, WHATSAPP_NUMBER } from '../data/site.js';
 import './Contact.css';
 
 const SECTORS = { automotive: 'Automotive', manufacturing: 'Manufacturing', fmcg: 'FMCG', ecommerce: 'E-commerce', commodities: 'Commodities' };
@@ -72,6 +72,22 @@ function ContactForm() {
   const isBad = (k) => tried && ((k === 'name' && !form.name.trim()) || (k === 'phone' && !form.phone.trim() && !form.email.trim()));
   const ref = 'SW-' + String(form.area / 1000).padStart(3, '0') + String((form.name.length * 37) % 97).padStart(2, '0');
 
+  // The brief as plain text, sent to the enquiry WhatsApp number and email
+  const briefText = [
+    `New enquiry from the website (Ref ${ref})`,
+    `Name: ${form.name.trim()}`,
+    form.company.trim() && `Company: ${form.company.trim()}`,
+    form.phone.trim() && `Phone: ${form.phone.trim()}`,
+    form.email.trim() && `Email: ${form.email.trim()}`,
+    `Space: ${sArea} sq ft`,
+    `Use: ${form.use}`,
+    form.sector && `Sector: ${SECTORS[form.sector]}`,
+    `Start: ${form.time}`,
+    ...context,
+    form.note.trim() && `Notes: ${form.note.trim()}`,
+  ].filter(Boolean).join('\n');
+  const mailBrief = `${MAILTO}?subject=${encodeURIComponent(`Warehouse enquiry ${ref}`)}&body=${encodeURIComponent(briefText)}`;
+
   const submit = (e) => {
     e.preventDefault();
     if (!form.name.trim() || !(form.phone.trim() || form.email.trim())) {
@@ -79,6 +95,7 @@ function ContactForm() {
       setError('Add your name and a phone number or email so we can reach you.');
       return;
     }
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(briefText)}`, '_blank', 'noopener');
     setSent(true);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -196,6 +213,10 @@ function ContactForm() {
             <span className="brief-sent-title">Thank you, <span className="em">{form.name.trim().split(' ')[0] || 'there'}</span>.</span>
             <span className="brief-sent-text">We'll call you within one working day to arrange a site visit.</span>
             <span className="brief-sent-summary">{sArea} sq ft · {sUse} · {sSector} · {sTime}</span>
+            <span className="brief-sent-text">
+              Your brief has opened in WhatsApp; press send there so it reaches us. You can also{' '}
+              <a href={mailBrief} className="brief-sent-link">email it to {EMAIL}</a>.
+            </span>
             <button type="button" className="reset-btn brief-edit" onClick={() => setSent(false)}>Edit brief</button>
           </div>
         )}

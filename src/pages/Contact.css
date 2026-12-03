@@ -271,3 +271,5 @@
   .brief,
   .brief-sent { padding-top: clamp(104px, 8vw, 120px); }
 }
+
+.brief-sent-link { color: var(--orange-text); text-decoration: underline; text-underline-offset: 3px; }

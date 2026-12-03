@@ -30,6 +30,16 @@ const DOCS = [
 ];
 
 const ONSITE = [
+  ['Campus & services', [
+    'Sheds and buildings: estimated area of 7,00,000 sq ft',
+    'Covered warehouse space on lease',
+    'Open yard and open storage',
+    'Built-to-suit sheds',
+    'Short-term or seasonal storage',
+    'Forklift and reach-truck hire',
+    'Truck parking',
+    'Office space for client staff',
+  ]],
   ['Safety & security', [
     'Fire-safety systems on campus',
     'Valid fire NOC',
