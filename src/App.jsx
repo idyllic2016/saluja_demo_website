@@ -10,6 +10,7 @@ import Company from './pages/Company.jsx';
 import Contact from './pages/Contact.jsx';
 import Blog from './pages/Blog.jsx';
 import BlogPost from './pages/BlogPost.jsx';
+import Sitemap from './pages/Sitemap.jsx';
 import NotFound from './pages/NotFound.jsx';
 import useScrollReveal from './hooks/useScrollReveal.js';
 
@@ -40,6 +41,7 @@ export default function App() {
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/:slug" element={<BlogPost />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/sitemap" element={<Sitemap />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

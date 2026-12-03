@@ -160,7 +160,9 @@ address.footer-col { font-style: normal; }
   white-space: nowrap;
   transition: color 200ms;
 }
-.footer-credit a:hover { color: var(--orange); }
+.footer-sitemap { color: rgba(244, 242, 238, 0.85); transition: color 200ms; }
+.footer-credit a:hover,
+.footer-sitemap:hover { color: var(--orange); }
 
 @media (max-width: 1079px) {
   .footer-grid { grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr) minmax(0, 1.2fr); gap: 40px 28px; }

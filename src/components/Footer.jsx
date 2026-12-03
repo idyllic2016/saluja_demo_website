@@ -99,7 +99,11 @@ export default function Footer() {
         </svg>
 
         <div className="footer-base">
-          <span>© {new Date().getFullYear()} Saluja Warehousing. All rights reserved.</span>
+          <span>
+            © {new Date().getFullYear()} Saluja Warehousing. All rights reserved.
+            <span aria-hidden="true"> · </span>
+            <Link to="/sitemap" className="footer-sitemap">Sitemap</Link>
+          </span>
           <span className="footer-credit">
             Developed and maintained by{' '}
             <a href="https://idyllictechnology.com/" target="_blank" rel="noopener">Idyllic Technology Solution</a>
