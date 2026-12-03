@@ -1,6 +1,7 @@
 export const PHONE = '+91 84604 27855';
 export const TEL = 'tel:+918460427855';
-export const WHATSAPP = 'https://wa.me/919326393911';
+export const WHATSAPP = `https://wa.me/919326393911?text=${encodeURIComponent("Hi, I'm looking for warehouse space at Waluj")}`;
+export const LANGUAGES = 'English, Hindi and Marathi';
 export const EMAIL = 'contact@swcpl.com';
 export const MAILTO = `mailto:${EMAIL}`;
 export const OFFICE_HOURS = 'Mon–Sat, 10 am–7 pm';

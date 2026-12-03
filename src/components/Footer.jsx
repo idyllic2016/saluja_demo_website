@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import logoWhite from '../assets/brand/logo-horizontal-white.svg';
 import { WORDMARK } from '../data/brand.js';
-import { DIRECTIONS, EMAIL, MAILTO, OFFICE_HOURS, PHONE, STAFF_PORTAL, TEL, WHATSAPP } from '../data/site.js';
+import { DIRECTIONS, EMAIL, LANGUAGES, MAILTO, OFFICE_HOURS, PHONE, STAFF_PORTAL, TEL, WHATSAPP } from '../data/site.js';
 import './Footer.css';
 
 const LINKS = [
@@ -69,7 +69,7 @@ export default function Footer() {
               <Icon><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" /><path d="M22 6l-10 7L2 6" /></Icon>
               {EMAIL}
             </a>
-            <span className="footer-note">Office {OFFICE_HOURS} · Site visits daily</span>
+            <span className="footer-note">Office {OFFICE_HOURS} · Site visits daily<br />We speak {LANGUAGES}</span>
           </div>
 
           <address className="footer-col">

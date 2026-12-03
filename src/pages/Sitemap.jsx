@@ -47,11 +47,13 @@ const GROUPS = [
     links: [
       ['How it started', '/company#origin-h'],
       ['Milestones', '/company#story-h'],
+      ['How we have grown', '/company#grow-h'],
       ['Leadership', '/company#lead-h'],
       ['Looking ahead', '/company#goal-h'],
       ['The team', '/company#team-h'],
       ['Our promises', '/company#pr-h'],
       ['Sustainability', '/company#sus-h'],
+      ['Careers', '/company#job-h'],
     ],
   },
   {

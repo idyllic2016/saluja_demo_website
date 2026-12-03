@@ -112,7 +112,9 @@
 
 .company-gap { height: var(--page-end); }
 
-/* Origin */
+/* Origin, growth and goals: long text beside a heading that stays in view */
+.split > .origin-head { align-self: start; }
+@media (min-width: 960px) { .split > .origin-head { position: sticky; top: 120px; } }
 .origin-copy p:not(.lead) { margin: 0; font-size: 16px; line-height: 1.7; color: var(--muted); max-width: 620px; }
 
 /* Leadership bio and quote */
@@ -127,18 +129,6 @@
 
 /* Goals */
 .goal-quote cite { display: block; margin-top: 12px; font: normal 500 13px var(--sans); color: var(--muted); }
-.goal-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-.goal-list li {
-  display: grid;
-  grid-template-columns: 48px minmax(0, 1fr);
-  gap: 8px 20px;
-  align-items: baseline;
-  padding: clamp(20px, 2.5vw, 30px) 0;
-  border-bottom: 1px solid var(--line);
-}
-.goal-t { font: 400 clamp(20px, 1.8vw, 26px)/1.2 var(--sans); letter-spacing: -0.02em; }
-.goal-b { grid-column: 2; font-size: 16px; line-height: 1.6; color: var(--muted); }
-
 /* Team */
 .team-list {
   list-style: none;

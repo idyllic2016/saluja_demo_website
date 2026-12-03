@@ -504,7 +504,7 @@ function Cta() {
 export default function Home() {
   usePageMeta(
     'Saluja Warehousing — Industrial warehousing at Waluj, Chhatrapati Sambhajinagar',
-    'Organised, compliant warehousing on the Aurangabad–Ahmednagar highway near Waluj MIDC, Chhatrapati Sambhajinagar. Operating since 1995. Explore the campus and check available space.'
+    'Warehouse for rent at Waluj, Chhatrapati Sambhajinagar: organised, compliant warehousing on the Aurangabad–Ahmednagar highway near Waluj MIDC. Operating since 1995. Explore the campus and check available space.'
   );
   return (
     <>
