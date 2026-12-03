@@ -15,11 +15,11 @@ const SPOTS = [
 ];
 
 const STRIP = [
-  ['Campus', '1,50,000', 'sq ft'],
+  ['Covered area', '4,00,000', 'sq ft'],
   ['Clear height', '12', 'm'],
   ['Floor load', '5', 't/m²'],
-  ['Docks', '12', 'bays'],
-  ['Power', '500', 'kVA'],
+  ['Docks', '25+', 'bays'],
+  ['Power', '200 + 100', 'kVA'],
   ['Security', '24×7', 'CCTV'],
 ];
 
@@ -29,6 +29,36 @@ const DOCS = [
   ['Compliance pack', 'Fire NOC & approvals', 'compliance'],
 ];
 
+const ONSITE = [
+  ['Safety & security', [
+    'Fire-safety systems on campus',
+    'Valid fire NOC',
+    '24×7 CCTV with one month of recordings',
+    'In-house security guards',
+    'Boundary wall with gate control',
+    'Premises insured',
+  ]],
+  ['Amenities', [
+    'Office space and client cabins',
+    'Washrooms and rest area for drivers and staff',
+    'Drinking water and water supply',
+    'Internet and phone connectivity',
+    'Ventilation and natural light',
+    'Forklifts and reach trucks on site',
+    'Open yard and truck parking, about 1,00,000 sq ft',
+  ]],
+  ['Lease terms', [
+    'From 10,000 sq ft up to 3,00,000 sq ft',
+    'Minimum lease of 12 months',
+    'Rent covers the warehouse only',
+    'Fit-out period for racking, offices and partitions',
+    'Built-to-suit sheds on request',
+    'Pricing shared on enquiry',
+    'Chemicals and hazardous goods not accepted',
+  ]],
+];
+
+const DOCKS = 25;
 const TICKS = [0, 2, 4, 6, 8, 10, 12, 14];
 
 export default function Facility() {
@@ -49,12 +79,12 @@ export default function Facility() {
         crumb="Facility"
         badge="Facility 01 · Nagar Highway, Waluj"
         title={<>Waluj <span className="em">Campus</span></>}
-        text="1,50,000 sq ft of high-clearance warehousing beside Waluj MIDC, with direct heavy-vehicle access from the highway."
+        text="4,00,000 sq ft of covered, high-clearance warehousing near Waluj MIDC, with direct heavy-vehicle access from the highway."
         aside={
           <Link to="/contact" className="avail-pill">
             <span className="avail-pill-text">
               <span className="avail-pill-kicker">Available now</span>
-              <span className="avail-pill-value">54,000 sq ft</span>
+              <span className="avail-pill-value">60,000 sq ft</span>
             </span>
             <span className="avail-pill-arrow" aria-hidden="true">→</span>
           </Link>
@@ -129,7 +159,6 @@ export default function Facility() {
               <span className="eyebrow">Specification</span>
               <h2 id="num-h" className="h2">The numbers, <span className="em">drawn</span>.</h2>
             </div>
-            <span className="note">Sample figures for design review</span>
           </div>
 
           <div className="num-grid">
@@ -182,28 +211,48 @@ export default function Facility() {
             <figure className="num-card">
               <figcaption className="num-head">
                 <span>Loading docks</span>
-                <span className="num-value">12<span className="unit">bays</span></span>
+                <span className="num-value">25+<span className="unit">bays</span></span>
               </figcaption>
-              <div className="dock-grid" role="img" aria-label="Twelve loading bays, six currently in use">
-                {Array.from({ length: 12 }, (_, i) => (
-                  <span key={i} style={{ background: i < 6 ? 'var(--blue)' : 'var(--stone)', '--i': i }} />
+              <div className="dock-grid" role="img" aria-label="More than 25 loading bays with hydraulic levellers">
+                {Array.from({ length: DOCKS }, (_, i) => (
+                  <span key={i} style={{ background: 'var(--blue)', '--i': i }} />
                 ))}
               </div>
-              <span className="note num-note">Hydraulic levellers · 1 bay per 12,500 sq ft</span>
+              <span className="note num-note">Hydraulic levellers · covered loading</span>
             </figure>
 
             <figure className="num-card num-card--row">
-              <div className="power-ring" role="img" aria-label="500 of 750 kVA capacity">
+              <div className="power-ring power-ring--split" role="img" aria-label="Sanctioned load of 200 kVA plus 100 kVA">
                 <div>
-                  <span className="power-ring-value">500</span>
+                  <span className="power-ring-value">300</span>
                   <span className="power-ring-unit">kVA</span>
                 </div>
               </div>
               <figcaption className="power-text">
                 <span>Power</span>
-                <span>500 kVA sanctioned with headroom to 750 kVA and full DG backup.</span>
+                <span>Sanctioned load of 200 kVA + 100 kVA, with a 100 kVA DG backup.</span>
               </figcaption>
             </figure>
+          </div>
+        </div>
+      </section>
+
+      {/* On site */}
+      <section className="section" aria-labelledby="onsite-h">
+        <div className="container">
+          <div className="stack stack--sm block-head">
+            <span className="eyebrow">On site</span>
+            <h2 id="onsite-h" className="h2">Safe, serviced and <span className="em">ready</span>.</h2>
+          </div>
+          <div className="onsite-grid">
+            {ONSITE.map(([title, items]) => (
+              <div key={title} className="onsite-col">
+                <h3 className="onsite-title">{title}</h3>
+                <ul className="onsite-list">
+                  {items.map((t) => <li key={t}>{t}</li>)}
+                </ul>
+              </div>
+            ))}
           </div>
         </div>
       </section>

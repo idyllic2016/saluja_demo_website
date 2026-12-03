@@ -111,3 +111,51 @@
 .sus-head span:last-child { font-size: 13px; white-space: nowrap; }
 
 .company-gap { height: var(--page-end); }
+
+/* Origin */
+.origin-copy p:not(.lead) { margin: 0; font-size: 16px; line-height: 1.7; color: var(--muted); max-width: 620px; }
+
+/* Leadership bio and quote */
+.lead-bio { margin: 0; font-size: 15px; line-height: 1.7; color: rgba(244, 242, 238, 0.72); }
+.lead-quote,
+.goal-quote {
+  margin: 0;
+  padding-left: 20px;
+  border-left: 3px solid var(--orange);
+  font: italic 400 clamp(22px, 2vw, 28px)/1.3 var(--serif);
+}
+
+/* Goals */
+.goal-quote cite { display: block; margin-top: 12px; font: normal 500 13px var(--sans); color: var(--muted); }
+.goal-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.goal-list li {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 8px 20px;
+  align-items: baseline;
+  padding: clamp(20px, 2.5vw, 30px) 0;
+  border-bottom: 1px solid var(--line);
+}
+.goal-t { font: 400 clamp(20px, 1.8vw, 26px)/1.2 var(--sans); letter-spacing: -0.02em; }
+.goal-b { grid-column: 2; font-size: 16px; line-height: 1.6; color: var(--muted); }
+
+/* Team */
+.team-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+.team-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: clamp(20px, 2.5vw, 28px);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgba(15, 15, 16, 0.05);
+}
+.team-name { font: 400 20px var(--sans); letter-spacing: -0.02em; }
+.team-role { font-size: 14px; color: var(--muted); }

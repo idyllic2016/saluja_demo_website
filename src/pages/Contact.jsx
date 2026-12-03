@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import usePageMeta from '../hooks/usePageMeta.js';
-import { IMG, PHONE, TEL, WHATSAPP } from '../data/site.js';
+import { EMAIL, IMG, MAILTO, PHONE, SITE_INCHARGE, TEL, WHATSAPP } from '../data/site.js';
 import './Contact.css';
 
 const SECTORS = { automotive: 'Automotive', manufacturing: 'Manufacturing', fmcg: 'FMCG', ecommerce: 'E-commerce', commodities: 'Commodities' };
@@ -20,7 +20,9 @@ const FIELDS = [
   ['email', 'Email', 'email', 'email', 'you@company.com'],
 ];
 
-const clampArea = (v) => Math.max(5000, Math.min(100000, +v || 20000));
+const MIN_AREA = 10000;
+const MAX_AREA = 300000;
+const clampArea = (v) => Math.max(MIN_AREA, Math.min(MAX_AREA, +v || 20000));
 
 function Chip({ active, onClick, children }) {
   return (
@@ -33,7 +35,7 @@ function Chip({ active, onClick, children }) {
 function ContactForm() {
   usePageMeta(
     'Check availability — Brief us | Saluja Warehousing',
-    'Tell Saluja Warehousing how much space you need at Waluj, Chhatrapati Sambhajinagar. We reply within one working day.'
+    'Tell Saluja Warehousing how much space you need at Waluj, Chhatrapati Sambhajinagar. We reply immediately.'
   );
   const [params] = useSearchParams();
 
@@ -62,7 +64,7 @@ function ContactForm() {
 
   const set = (patch) => setForm((f) => ({ ...f, ...patch }));
 
-  const sArea = form.area.toLocaleString('en-IN') + (form.area >= 100000 ? '+' : '');
+  const sArea = form.area.toLocaleString('en-IN') + (form.area >= MAX_AREA ? '+' : '');
   const sUse = form.use.toLowerCase();
   const sSector = form.sector ? SECTORS[form.sector].toLowerCase() : 'our business';
   const sTime = TIMES[form.time];
@@ -95,7 +97,7 @@ function ContactForm() {
               <span aria-hidden="true">/</span>
               <span aria-current="page">Contact</span>
             </nav>
-            <span className="glass-chip contact-chip"><span className="contact-chip-dot" aria-hidden="true" />Reply within one working day</span>
+            <span className="glass-chip contact-chip"><span className="contact-chip-dot" aria-hidden="true" />We reply immediately</span>
             <h1 className="contact-title">Tell us what has to <span className="em">fit</span>.</h1>
             <p className="contact-quote" aria-live="polite">
               “We need about <mark>{sArea} sq ft</mark> for <mark>{sUse}</mark> in <mark>{sSector}</mark>, <mark>{sTime}</mark>.”
@@ -108,11 +110,13 @@ function ContactForm() {
             <div className="contact-links">
               <a href={TEL} className="contact-link contact-link--solid">Call {PHONE}</a>
               <a href={WHATSAPP} target="_blank" rel="noreferrer" className="contact-link">WhatsApp</a>
+              <a href={MAILTO} className="contact-link">{EMAIL}</a>
+              <a href={SITE_INCHARGE.tel} className="contact-link">Site: {SITE_INCHARGE.name} · {SITE_INCHARGE.phone}</a>
             </div>
             <dl className="contact-facts">
-              <div><dd>1 day</dd><dt>Reply time</dt></div>
-              <div><dd>54,000</dd><dt>Sq ft free now</dt></div>
-              <div><dd>Mon–Sat</dd><dt>Site visits</dt></div>
+              <div><dd>Immediate</dd><dt>Reply time</dt></div>
+              <div><dd>60,000</dd><dt>Sq ft free now</dt></div>
+              <div><dd>Daily</dd><dt>Site visits</dt></div>
             </dl>
           </div>
         </aside>
@@ -129,8 +133,8 @@ function ContactForm() {
                 <span>Space required</span>
                 <span className="brief-area-value">{sArea} <span className="unit">sq ft</span></span>
               </label>
-              <input id="area" type="range" min="5000" max="100000" step="1000" value={form.area} onChange={(e) => set({ area: +e.target.value })} />
-              <div className="brief-range-ends"><span>5,000</span><span>1,00,000+</span></div>
+              <input id="area" type="range" min={MIN_AREA} max={MAX_AREA} step="5000" value={form.area} onChange={(e) => set({ area: +e.target.value })} />
+              <div className="brief-range-ends"><span>10,000</span><span>3,00,000+</span></div>
             </div>
 
             <fieldset className="brief-group">
@@ -176,7 +180,7 @@ function ContactForm() {
 
             <label className="brief-input">
               <span>Anything else</span>
-              <textarea rows={3} value={form.note} placeholder="Racking, temperature, hazardous goods, shift timings…" onChange={(e) => set({ note: e.target.value })} />
+              <textarea rows={3} value={form.note} placeholder="Racking, fit-out, type of goods, shift timings…" onChange={(e) => set({ note: e.target.value })} />
             </label>
 
             {error && <span role="alert" className="brief-error">{error}</span>}

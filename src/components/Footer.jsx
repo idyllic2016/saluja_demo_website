@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import logoWhite from '../assets/brand/logo-horizontal-white.svg';
 import { WORDMARK } from '../data/brand.js';
-import { DIRECTIONS, PHONE, STAFF_PORTAL, TEL, WHATSAPP } from '../data/site.js';
+import { DIRECTIONS, EMAIL, MAILTO, OFFICE_HOURS, PHONE, STAFF_PORTAL, TEL, WHATSAPP } from '../data/site.js';
 import './Footer.css';
 
 const LINKS = [
@@ -33,16 +33,16 @@ export default function Footer() {
           </Link>
           <span className="footer-status">
             <span className="live-dot" aria-hidden="true" />
-            Campus active 24×7 · Secure yard &amp; docks
+            Campus active 24×7, 365 days · Secure yard &amp; docks
           </span>
         </div>
 
         <div className="footer-grid">
           <div className="footer-about">
             <p className="footer-statement">
-              Industrial warehousing on the Nagar Highway, <span className="em">since 2008</span>.
+              Industrial warehousing in Maharashtra, <span className="em">since 1995</span>.
             </p>
-            <p className="footer-blurb">High-clearance space beside Waluj MIDC, reachable by heavy vehicles and run by the family that owns it.</p>
+            <p className="footer-blurb">We build future-ready warehousing infrastructure.</p>
           </div>
 
           <nav className="footer-col footer-nav" aria-label="Footer">
@@ -65,7 +65,11 @@ export default function Footer() {
               <Icon><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" /></Icon>
               WhatsApp us
             </a>
-            <span className="footer-note">Site visits Mon–Sat · Replies within a day</span>
+            <a href={MAILTO} className="footer-pill">
+              <Icon><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" /><path d="M22 6l-10 7L2 6" /></Icon>
+              {EMAIL}
+            </a>
+            <span className="footer-note">Office {OFFICE_HOURS} · Site visits daily</span>
           </div>
 
           <address className="footer-col">

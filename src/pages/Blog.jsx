@@ -49,7 +49,7 @@ export default function Blog() {
             <span aria-current="page">Blog</span>
           </nav>
           <h1 id="blog-h" className="blog-title">Notes from the <span className="em">warehouse</span>.</h1>
-          <p className="lead">Practical thinking on storage, logistics and running a business around Waluj, from the team that has operated here since 2008.</p>
+          <p className="lead">Practical thinking on storage, logistics and running a business around Waluj, from a team that has been in warehousing since 1995.</p>
         </div>
       </section>
 

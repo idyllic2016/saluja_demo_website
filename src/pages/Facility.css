@@ -194,8 +194,8 @@
 .load-row.is-muted { color: var(--muted); }
 .bar--lg { height: 12px; background: var(--track); }
 
-.dock-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px; }
-.dock-grid span { height: 56px; border-radius: 10px 10px 4px 4px; }
+.dock-grid { display: grid; grid-template-columns: repeat(25, minmax(0, 1fr)); gap: 3px; }
+.dock-grid span { height: 56px; border-radius: 6px 6px 2px 2px; }
 
 .power-ring {
   position: relative;
@@ -220,6 +220,28 @@
 .power-text { display: flex; flex-direction: column; gap: 8px; flex: 1; min-width: 180px; }
 .power-text span:first-child { font: 500 15px var(--sans); }
 .power-text span:last-child { font-size: 14px; line-height: 1.55; color: var(--muted); }
+
+/* Two supply connections: 200 kVA (two thirds) and 100 kVA (one third) */
+.power-ring--split { background: conic-gradient(var(--orange) 0 238deg, var(--track) 238deg 242deg, var(--peach) 242deg 358deg, var(--track) 358deg 360deg); }
+
+/* ---------- On site ---------- */
+.onsite-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); }
+@media (min-width: 860px) { .onsite-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.onsite-col { display: flex; flex-direction: column; gap: 18px; }
+.onsite-title { margin: 0; padding-bottom: 14px; border-bottom: 1px solid var(--line); font: 500 15px var(--sans); }
+.onsite-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.onsite-list li { position: relative; padding-left: 26px; font-size: 16px; line-height: 1.5; color: var(--muted); }
+.onsite-list li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.45em;
+  width: 10px;
+  height: 6px;
+  border-left: 2px solid var(--orange);
+  border-bottom: 2px solid var(--orange);
+  transform: rotate(-45deg);
+}
 
 /* ---------- Gallery ---------- */
 .gallery {

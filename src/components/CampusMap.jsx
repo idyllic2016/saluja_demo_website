@@ -98,7 +98,7 @@ export default function CampusMap({ pick = 'city', filter = 'all', onPick, label
             <span class="beacon-core">${MARK_HTML}</span>
             <div class="beacon-label">
               <strong>Saluja Waluj Campus</strong>
-              <small>1,50,000 sq ft</small>
+              <small>4,00,000 sq ft covered</small>
             </div>
           </div>
         `,

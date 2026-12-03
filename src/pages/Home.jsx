@@ -69,11 +69,17 @@ const INDUSTRIES = [
   ['Commodities & bulk', 'Secure, seasonal storage for regional goods.', '1580674285054-bed31e145f59', 'commodities'],
 ];
 
+const CLIENTS = [
+  'Delhivery', 'Safexpress', 'LIC', 'TCI', 'FM Logistics', 'Balaji Transport Corporation', 'Maruti Courier',
+  'ProConnect', 'Sudarshan Chemical Industries', 'Shalimar Paints', 'Siddhivinayak Logistics', 'Shashi Logistics',
+  'Om Sales & Services', 'Maruti Freight Carrier', 'DBS Express Cargo', 'Tulsi Chemical & Paint', 'Indigo Paints',
+];
+
 const SIZES = [
   ['10–25k sq ft', 20000],
   ['25–50k', 40000],
   ['50k–1 lakh', 75000],
-  ['1–3 lakh', 100000],
+  ['1–3 lakh', 200000],
 ];
 
 const Icon = ({ size = 22, stroke = 1.6, children }) => (
@@ -322,6 +328,22 @@ function Intro() {
   );
 }
 
+function Clients() {
+  return (
+    <section className="section section--flush-top" aria-labelledby="cl-h">
+      <div className="container">
+        <div className="stack stack--sm block-head">
+          <span className="eyebrow">Clients</span>
+          <h2 id="cl-h" className="h2">Trusted by the names that <span className="em">move</span> goods.</h2>
+        </div>
+        <ul className="client-list">
+          {CLIENTS.map((c) => <li key={c}>{c}</li>)}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
 function Specs() {
   const [active, setActive] = useState(0);
   const cur = SPECS[active];
@@ -488,6 +510,7 @@ export default function Home() {
     <>
       <Hero />
       <Intro />
+      <Clients />
       <Specs />
       <LocationBand />
       <Industries />

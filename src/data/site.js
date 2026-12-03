@@ -1,6 +1,10 @@
 export const PHONE = '+91 84604 27855';
 export const TEL = 'tel:+918460427855';
-export const WHATSAPP = 'https://wa.me/918460427855';
+export const WHATSAPP = 'https://wa.me/919326393911';
+export const EMAIL = 'contact@swcpl.com';
+export const MAILTO = `mailto:${EMAIL}`;
+export const OFFICE_HOURS = 'Mon–Sat, 10 am–7 pm';
+export const SITE_INCHARGE = { name: 'Vijay Raind', role: 'Senior Site Incharge', phone: '+91 98345 26548', tel: 'tel:+919834526548' };
 export const STAFF_PORTAL = 'https://saluja-backend.vercel.app';
 
 export const HOME_COORDS = [19.842, 75.236];

@@ -2,31 +2,32 @@ import { useState } from 'react';
 import BrandMark from '../components/BrandMark.jsx';
 import PageHero from '../components/PageHero.jsx';
 import NextCard from '../components/NextCard.jsx';
-import CampusMap, { distanceKm } from '../components/CampusMap.jsx';
+import CampusMap, { MAP_PLACES, distanceKm } from '../components/CampusMap.jsx';
 import usePageMeta from '../hooks/usePageMeta.js';
 import { IMG } from '../data/site.js';
 import './Location.css';
 
+// Drive times come from MAP_PLACES so the map pins and this list always agree
 const PLACES = [
-  ['midc', 'Waluj MIDC', 'industry', 'Adjacent', 'Automotive, engineering and process industries on your doorstep.'],
-  ['city', 'City centre', 'city', '≈ 30 min', 'Banks, offices, labour and last-mile reach for the city market.'],
-  ['rail', 'Railway station', 'transport', '≈ 25 min', 'Rail link toward Manmad, Mumbai and the south.'],
-  ['samruddhi', 'Samruddhi access', 'transport', '≈ 25 min', 'Expressway access toward Mumbai and Nagpur.'],
-  ['chik', 'Chikalthana MIDC', 'industry', '≈ 40 min', 'Pharma, food and engineering units east of the city.'],
-  ['air', 'Airport', 'transport', '≈ 45 min', 'Air cargo and quick access for visiting teams.'],
-  ['shendra', 'Shendra · AURIC', 'industry', '≈ 55 min', 'The DMIC smart industrial city — new manufacturing coming online.'],
-  ['bidkin', 'AURIC Bidkin', 'industry', '≈ 50 min', 'The larger, later phase of AURIC, south of the city.'],
-];
+  ['midc', 'Waluj MIDC', 'industry', 'Automotive, engineering and process industries a short haul away.'],
+  ['city', 'City centre', 'city', 'Banks, offices, labour and last-mile reach for the city market.'],
+  ['rail', 'Railway station', 'transport', 'Rail link toward Manmad, Mumbai and the south.'],
+  ['samruddhi', 'Samruddhi access', 'transport', 'Expressway access toward Mumbai and Nagpur.'],
+  ['chik', 'Chikalthana MIDC', 'industry', 'Pharma, food and engineering units east of the city.'],
+  ['air', 'Airport', 'transport', 'Air cargo and quick access for visiting teams.'],
+  ['shendra', 'Shendra · AURIC', 'industry', 'The DMIC smart industrial city — new manufacturing coming online.'],
+  ['bidkin', 'AURIC Bidkin', 'industry', 'The larger, later phase of AURIC, south of the city.'],
+].map(([id, name, cat, note]) => [id, name, cat, MAP_PLACES[id].drive, note]);
 
 const FILTERS = [['all', 'All'], ['industry', 'Industry'], ['transport', 'Transport'], ['city', 'City']];
 
-const DESTS = [['Jalna', 1], ['Shirdi', 1.75], ['Ahmednagar', 2], ['Nashik', 3.5], ['Pune', 4.5], ['Mumbai', 5], ['Nagpur', 5.5]];
+const DESTS = [['Jalna', 1.5], ['Ahmednagar', 1.5], ['Shirdi', 2], ['Nashik', 3], ['Pune', 5], ['Mumbai', 6], ['Nagpur', 6]];
 
 const CAT_DOT = { industry: 'var(--blue)', transport: 'var(--faint)', city: 'var(--ink)' };
 const CAT_LABEL = { industry: 'Industry', transport: 'Transport', city: 'City' };
 
 const REGION = [
-  ['1513828583688-c52646db42da', 'Industrial process plant', 'Waluj MIDC, next door', 'One of Maharashtra’s largest industrial estates — automotive, engineering and process manufacturers who need stock close to the line.'],
+  ['1513828583688-c52646db42da', 'Industrial process plant', 'Waluj MIDC, 20 minutes away', 'One of Maharashtra’s largest industrial estates — automotive, engineering and process manufacturers who need stock close to the line.'],
   ['1541888946425-d81bb19240f5', 'Large industrial site under development', 'AURIC & the DMIC', 'The Shendra–Bidkin industrial city on the Delhi–Mumbai Industrial Corridor is bringing new manufacturing — and new storage demand.'],
   ['1519003722824-194d4455a60c', 'Truck on an open highway', 'Samruddhi Mahamarg', 'The Mumbai–Nagpur expressway puts the city within a day’s round trip of both ends of the state.'],
 ];
@@ -66,9 +67,9 @@ export default function Location() {
         alt="Aerial view of trucks in a logistics yard"
         crumb="Location"
         badge="N 19.84° · E 75.24° · Waluj"
-        facts={[['Adjacent', 'Waluj MIDC'], ['≈ 25 min', 'Samruddhi'], ['≈ 45 min', 'Airport']]}
+        facts={[['≈ 20 min', 'Waluj MIDC'], ['≈ 30 min', 'Samruddhi'], ['≈ 50 min', 'Airport']]}
         title={<>At the centre of Marathwada's <span className="em">industry</span>.</>}
-        text="On the Nagar Highway beside Waluj MIDC — a short haul from Shendra, AURIC, the airport and the Samruddhi expressway."
+        text="On the Nagar Highway near Waluj MIDC — a short haul from Shendra, AURIC, the airport and the Samruddhi expressway."
       />
 
       <section className="section" aria-labelledby="map-h">
@@ -168,7 +169,7 @@ export default function Location() {
                 </li>
               ))}
             </ul>
-            <p className="dest-note">Indicative · verify before publishing</p>
+            <p className="dest-note">Indicative · actual times vary with traffic</p>
           </div>
         </div>
       </section>

@@ -610,3 +610,14 @@
   transition: color 200ms;
 }
 .home-cta-call:hover { color: var(--peach); }
+
+/* ---------- Clients ---------- */
+.client-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.client-list li {
+  padding: 12px 20px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  font: 400 clamp(14px, 1.2vw, 16px) var(--sans);
+  letter-spacing: -0.01em;
+  background: #fff;
+}
