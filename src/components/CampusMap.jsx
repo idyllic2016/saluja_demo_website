@@ -9,14 +9,14 @@ export const HOME = HOME_COORDS;
 const VIEW = [19.83, 75.33];
 
 export const MAP_PLACES = {
-  midc: { n: 'Waluj MIDC', c: [19.856, 75.218], t: 'industry', drive: 'Adjacent', dist: '2 km' },
-  city: { n: 'City centre', c: [19.876, 75.343], t: 'city', drive: '≈ 30 min', dist: '12 km' },
-  rail: { n: 'Railway stn', c: [19.862, 75.316], t: 'transport', drive: '≈ 25 min', dist: '9 km' },
-  samruddhi: { n: 'Samruddhi access', c: [19.935, 75.255], t: 'transport', drive: '≈ 25 min', dist: '11 km' },
+  midc: { n: 'Waluj MIDC', c: [19.856, 75.218], t: 'industry', drive: '≈ 20 min', dist: '2 km' },
+  city: { n: 'City centre', c: [19.876, 75.343], t: 'city', drive: '≈ 40 min', dist: '12 km' },
+  rail: { n: 'Railway stn', c: [19.862, 75.316], t: 'transport', drive: '≈ 40 min', dist: '9 km' },
+  samruddhi: { n: 'Samruddhi access', c: [19.935, 75.255], t: 'transport', drive: '≈ 30 min', dist: '11 km' },
   chik: { n: 'Chikalthana MIDC', c: [19.878, 75.382], t: 'industry', drive: '≈ 40 min', dist: '16 km' },
-  air: { n: 'Airport', c: [19.863, 75.398], t: 'transport', drive: '≈ 45 min', dist: '17 km' },
-  shendra: { n: 'Shendra · AURIC', c: [19.885, 75.475], t: 'industry', drive: '≈ 55 min', dist: '25 km' },
-  bidkin: { n: 'AURIC Bidkin', c: [19.725, 75.36], t: 'industry', drive: '≈ 50 min', dist: '18 km' },
+  air: { n: 'Airport', c: [19.863, 75.398], t: 'transport', drive: '≈ 50 min', dist: '17 km' },
+  shendra: { n: 'Shendra · AURIC', c: [19.885, 75.475], t: 'industry', drive: '≈ 1 h', dist: '25 km' },
+  bidkin: { n: 'AURIC Bidkin', c: [19.725, 75.36], t: 'industry', drive: '≈ 30 min', dist: '18 km' },
 };
 
 export function distanceKm(key) {

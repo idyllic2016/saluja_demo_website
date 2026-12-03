@@ -11,52 +11,55 @@ import './Home.css';
 
 const FEATURES = [
   {
-    title: 'Secure premises',
-    text: '24×7 CCTV across gate, yard & docks',
+    title: 'Compliance & Safety',
+    text: 'Fire systems, drainage & 24×7 CCTV',
     icon: <><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z" /><path d="M9 12l2 2 4-4" /></>,
   },
   {
-    title: 'Heavy-vehicle access',
-    text: 'Direct from the Nagar Highway',
-    icon: <><path d="M2 7h11v9H2z" /><path d="M13 10h4l3 3v3h-7" /><circle cx="6" cy="17.5" r="1.8" /><circle cx="16.5" cy="17.5" r="1.8" /></>,
+    title: 'Consistent Service Quality',
+    text: 'From first handover to the last mile',
+    icon: <><circle cx="12" cy="12" r="9" /><path d="M8 12l3 3 5-6" /></>,
   },
   {
-    title: 'Prime location',
-    text: 'Beside Waluj MIDC',
-    icon: <><path d="M12 21s-6-5.5-6-11a6 6 0 1 1 12 0c0 5.5-6 11-6 11z" /><circle cx="12" cy="10" r="2.2" /></>,
+    title: 'Highway Accessibility',
+    text: 'Direct from the Nagar Highway',
+    icon: <><path d="M2 7h11v9H2z" /><path d="M13 10h4l3 3v3h-7" /><circle cx="6" cy="17.5" r="1.8" /><circle cx="16.5" cy="17.5" r="1.8" /></>,
   },
 ];
 
 const HERO_STATS = [
-  { key: 'campus', value: '1,50,000', label: 'Sq ft campus', icon: <><path d="M3 10l9-6 9 6v10H3z" /><path d="M7 20v-6h10v6" /><path d="M7 17h10" /></> },
-  { key: 'avail', value: '54,000', label: 'Sq ft available now', icon: <><path d="M3 21V9l9-6 9 6v12" /><path d="M8 21v-8h8v8" /><path d="M12 13v8" /></> },
+  { key: 'campus', value: '20', label: 'Acre campus', icon: <><path d="M3 10l9-6 9 6v10H3z" /><path d="M7 20v-6h10v6" /><path d="M7 17h10" /></> },
+  { key: 'avail', value: '60,000', label: 'Sq ft available now', icon: <><path d="M3 21V9l9-6 9 6v12" /><path d="M8 21v-8h8v8" /><path d="M12 13v8" /></> },
   { key: 'height', value: '12 m', label: 'Clear height', icon: <><path d="M12 3v18" /><path d="M8 7l4-4 4 4" /><path d="M8 17l4 4 4-4" /></> },
-  { key: 'since', value: '2008', label: 'Operating since', icon: <><circle cx="12" cy="9" r="5" /><path d="M9 13.5L8 21l4-2 4 2-1-7.5" /></> },
+  { key: 'since', value: '1995', label: 'Operating since', icon: <><circle cx="12" cy="9" r="5" /><path d="M9 13.5L8 21l4-2 4 2-1-7.5" /></> },
 ];
 
+const SINCE = 1995;
+
 const STATS = [
-  { v: 2008, u: '', l: 'Operating since', d: 'On the Nagar Highway, owner-run' },
-  { v: 150000, u: 'sq ft', l: 'Campus area', d: 'Beside Waluj MIDC' },
+  { v: SINCE, u: '', l: 'Operating since', d: 'Proprietor-run, second generation' },
+  { v: 20, u: 'acres', l: 'Campus area', d: '4,00,000 sq ft covered' },
   { v: 12, u: 'm', l: 'Clear height', d: 'Six pallet levels under the eaves' },
-  { v: 54000, u: 'sq ft', l: 'Available now', d: 'Site visits Mon–Sat' },
+  { v: 60000, u: 'sq ft', l: 'Available now', d: 'Site visits daily' },
 ];
 
 const SPECS = [
   ['Clear height', '12', 'm', 'Six pallet levels under the eaves.', '1553413077-190dd305871c', 'Tall racking aisle'],
   ['Floor load', '5', 't/m²', 'FM2 trowelled floor for laden forklifts.', '1504307651254-35680f356dfd', 'Warehouse floor from above'],
-  ['Loading docks', '12', 'bays', 'Hydraulic levellers, covered loading.', '1601584115197-04ecc0da31d7', 'Truck at a loading bay'],
-  ['Power', '500', 'kVA', 'Sanctioned load with full DG backup.', '1621905251189-08b45d6a269e', 'Electrician at a power panel'],
-  ['Security', '24×7', '', 'CCTV across gate, yard and docks.', '1590496793929-36417d3117de', 'Trucks in a secured yard from above'],
+  ['Loading docks', '25+', 'bays', 'Hydraulic levellers, covered loading.', '1601584115197-04ecc0da31d7', 'Truck at a loading bay'],
+  ['Power', '200 + 100', 'kVA', 'Sanctioned load with 100 kVA DG backup.', '1621905251189-08b45d6a269e', 'Electrician at a power panel'],
+  ['Security', '24×7', '', 'CCTV with 1-month backup, in-house guards.', '1590496793929-36417d3117de', 'Trucks in a secured yard from above'],
 ].map(([label, v, u, note, id, alt]) => ({ label, v, u, note, src: IMG(id, 1400), alt }));
 
 const DRIVES = [
-  ['Waluj MIDC', 0.08, 'Adjacent', 'near'],
-  ['City centre', 0.5, '30 min', 'near'],
-  ['Airport', 0.75, '45 min', 'near'],
-  ['Ahmednagar', 2, '2 h', 'far'],
-  ['Pune', 4.5, '4.5 h', 'far'],
-  ['Mumbai', 5, '5 h', 'far'],
+  ['Waluj MIDC', 0.33, '20 min', 'near'],
+  ['City centre', 0.67, '40 min', 'near'],
+  ['Airport', 0.83, '50 min', 'near'],
+  ['Ahmednagar', 1.5, '1.5 h', 'far'],
+  ['Pune', 5, '5 h', 'far'],
+  ['Mumbai', 6, '6 h', 'far'],
 ];
+const DRIVE_MAX = 6;
 
 const INDUSTRIES = [
   ['Automotive & components', 'Buffer stock and sub-assemblies close to the Waluj line.', '1616401784845-180882ba9ba8', 'automotive'],
@@ -67,10 +70,10 @@ const INDUSTRIES = [
 ];
 
 const SIZES = [
-  ['Under 10k sq ft', 10000],
-  ['10–25k', 20000],
+  ['10–25k sq ft', 20000],
   ['25–50k', 40000],
-  ['50k+', 54000],
+  ['50k–1 lakh', 75000],
+  ['1–3 lakh', 100000],
 ];
 
 const Icon = ({ size = 22, stroke = 1.6, children }) => (
@@ -126,9 +129,9 @@ function Hero() {
         x.style.pointerEvents = q > 0.5 ? 'auto' : 'none';
       }
       const c = 1 - Math.pow(1 - cl((p - 0.5) / 0.3), 3);
-      if (r.since.current) r.since.current.textContent = String(Math.round(1990 + 18 * c));
-      if (r.campus.current) r.campus.current.textContent = fmt(150000 * c);
-      if (r.avail.current) r.avail.current.textContent = fmt(54000 * c);
+      if (r.since.current) r.since.current.textContent = String(Math.round(SINCE - 15 + 15 * c));
+      if (r.campus.current) r.campus.current.textContent = fmt(20 * c);
+      if (r.avail.current) r.avail.current.textContent = fmt(60000 * c);
     };
 
     frame();
@@ -179,7 +182,7 @@ function Hero() {
           <span className="hero-hud-right">Local time<br /><span className="hero-hud-clock">{clock} IST</span></span>
         </div>
         <div className="hero-hud-row hero-hud-row--end">
-          <span className="hero-hud-tag">Industrial warehousing on the Nagar Highway. Operating since 2008.</span>
+          <span className="hero-hud-tag">Industrial warehousing on the Nagar Highway. Operating since 1995.</span>
           <span className="hero-hud-enter">Entering the campus <span className="hero-hud-arrow">↓</span></span>
         </div>
       </div>
@@ -194,7 +197,7 @@ function Hero() {
               Warehousing built for what <span className="em hero-title-em">moves</span> Maharashtra.
             </h1>
             <p className="hero-text">
-              Secure, high-clearance space beside Waluj MIDC — reachable by heavy vehicles, run by people who pick up the phone.
+              Organised, compliant, client-ready warehouse space for FMCG, 3PL and logistics companies looking for reliable warehousing in Maharashtra.
             </p>
             <div className="hero-actions">
               <Link to="/facility" className="hero-btn hero-btn--primary">Explore the campus <span aria-hidden="true">→</span></Link>
@@ -256,7 +259,7 @@ function Intro() {
         STATS.forEach(({ v }, i) => {
           const node = valueRefs.current[i];
           if (!node) return;
-          node.textContent = v === 2008 ? String(Math.round(1990 + 18 * e)) : fmt(v * e);
+          node.textContent = v === SINCE ? String(Math.round(SINCE - 15 + 15 * e)) : fmt(v * e);
         });
         if (k < 1) raf = requestAnimationFrame(step);
       };
@@ -283,8 +286,9 @@ function Intro() {
             <span className="eyebrow">About Saluja</span>
             <h2 id="intro-h" className="h2">The space between <span className="em">production</span> and delivery.</h2>
             <p className="lead">
-              For nearly two decades, manufacturers, distributors and logistics operators have trusted Saluja with the stock that keeps
-              their lines and routes running — stored securely, reachable by heavy vehicles, and managed by people who pick up the phone.
+              Saluja Warehousing, founded in 1995 and now led by the founder's son, offers compliant, client-ready warehouse space
+              known for purpose-built, secure campuses. Our pivot from unorganised setups to compliant campuses with proper fire
+              systems, drainage and clear specs means reduced risk, smoother audits and fewer surprises on delivery for our clients.
             </p>
             <Link to="/company" className="btn btn--outline">Our story <span aria-hidden="true">→</span></Link>
           </div>
@@ -294,7 +298,7 @@ function Intro() {
             <div className="intro-badge">
               <BrandMark tone="light" className="intro-badge-mark" />
               <span>Since</span>
-              <strong>2008</strong>
+              <strong>1995</strong>
             </div>
           </div>
         </div>
@@ -305,7 +309,7 @@ function Intro() {
               <div key={s.l} className="intro-stat">
                 <dt>{s.l}</dt>
                 <dd className="intro-stat-value">
-                  <span ref={(n) => (valueRefs.current[i] = n)}>{s.v === 2008 ? '2008' : fmt(s.v)}</span>
+                  <span ref={(n) => (valueRefs.current[i] = n)}>{s.v === SINCE ? String(SINCE) : fmt(s.v)}</span>
                   {s.u && <span className="unit">{s.u}</span>}
                 </dd>
                 <dd className="intro-stat-note">{s.d}</dd>
@@ -384,7 +388,7 @@ function LocationBand() {
         <div className="stack">
           <span className="eyebrow">Location &amp; Connectivity</span>
           <h2 id="loc-h" className="h2">Two highways. <span className="em">One</span> address.</h2>
-          <p className="lead">On the Nagar Highway beside Waluj MIDC, with the Samruddhi expressway minutes away.</p>
+          <p className="lead">On the Nagar Highway, 20 minutes from Waluj MIDC and 30 minutes from the Samruddhi expressway.</p>
           <ul className="drive-list" aria-label="Drive times from campus">
             {DRIVES.map(([n, h, t, kind]) => {
               const placeKey = driveKeyMap[n];
@@ -399,7 +403,7 @@ function LocationBand() {
                   >
                     <span className="drive-name">{n}</span>
                     <span className="bar">
-                      <span style={{ width: `${Math.max(3, (h / 5.5) * 100)}%`, background: isSelected || kind === 'near' ? 'var(--orange)' : 'var(--blue)' }} />
+                      <span style={{ width: `${Math.max(3, (h / DRIVE_MAX) * 100)}%`, background: isSelected || kind === 'near' ? 'var(--orange)' : 'var(--blue)' }} />
                     </span>
                     <span className="drive-time">{t}</span>
                   </button>
@@ -478,7 +482,7 @@ function Cta() {
 export default function Home() {
   usePageMeta(
     'Saluja Warehousing — Industrial warehousing at Waluj, Chhatrapati Sambhajinagar',
-    'Industrial warehousing on the Aurangabad–Ahmednagar highway at Waluj MIDC, Chhatrapati Sambhajinagar. Operating since 2008. Explore the campus and check available space.'
+    'Organised, compliant warehousing on the Aurangabad–Ahmednagar highway near Waluj MIDC, Chhatrapati Sambhajinagar. Operating since 1995. Explore the campus and check available space.'
   );
   return (
     <>
